@@ -1,0 +1,13 @@
+havefaithinme - portafolio de Nahim Chavez
+
+Abre index.html en el navegador.
+Enlaces: edita el objeto LINKS al inicio de js/main.js.
+Textos: index.html. Estilos: css/style.css. Imagenes: carpeta images/.
+El sonido solo suena al hacer clic en el gato de la entrada.
+Para publicarlo gratis: sube la carpeta a GitHub Pages, Netlify o Vercel.
+
+Capturas de proyectos: reemplaza estos archivos en images/ con las tuyas (mismo nombre):
+mastergame.jpg, spinosaurus.jpg, tolbrin.jpg, viddown.jpg, crud.jpg
+Los que hay ahora son portadas de relleno. Se muestran completas dentro de un cuadro de 260x260.
+Si tu imagen es .png, cambia la extension en index.html.
+
