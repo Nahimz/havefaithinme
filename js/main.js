@@ -1,5 +1,5 @@
 // Enlaces: pon aquí tus URLs reales (vacío = enlace apagado)
-const LINKS={github:"https://github.com/Nahimz",linkedin:"https://www.linkedin.com/in/nahimchavez",soundcloud:"https://soundcloud.com/faithinme1",mastergame:"https://github.com/",spinosaurus:"",tolbrin:"",viddown:"https://github.com/",crud:"https://github.com/"};
+const LINKS={github:"https://github.com/Nahimz",soundcloud:"https://soundcloud.com/faithinme1",letterboxd:"https://letterboxd.com/Nahim_/"};
 document.querySelectorAll("[data-l]").forEach(a=>{
   const u=LINKS[a.dataset.l];
   if(u){a.href=u;a.target="_blank";a.rel="noopener"}else a.title="Enlace pendiente";
@@ -32,7 +32,7 @@ intro.addEventListener("click",()=>{
   setTimeout(()=>intro.remove(),400);
 },{once:true});
 
-// Páginas por hash (#inicio, #proyectos...)
+// Páginas por hash (#inicio, #musica...)
 const pages=document.querySelectorAll(".page"),links=document.querySelectorAll("nav a");
 function route(){
   const h=document.getElementById("p-"+location.hash.slice(1))?location.hash.slice(1):"inicio";
