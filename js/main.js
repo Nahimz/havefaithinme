@@ -1,5 +1,5 @@
 // Enlaces: pon aquí tus URLs reales (vacío = enlace apagado)
-const LINKS={github:"https://github.com/Nahimz",soundcloud:"https://soundcloud.com/faithinme1",letterboxd:"https://letterboxd.com/Nahim_/"};
+const LINKS={soundcloud:"https://soundcloud.com/faithinme1",spotify:"https://open.spotify.com/user/pxuvm91mpymdk20ji3acee9yc",letterboxd:"https://letterboxd.com/Nahim_/",github:"https://github.com/Nahimz"};
 document.querySelectorAll("[data-l]").forEach(a=>{
   const u=LINKS[a.dataset.l];
   if(u){a.href=u;a.target="_blank";a.rel="noopener"}else a.title="Enlace pendiente";
@@ -32,21 +32,36 @@ intro.addEventListener("click",()=>{
   setTimeout(()=>intro.remove(),400);
 },{once:true});
 
-// Páginas por hash (#inicio, #musica...)
-const pages=document.querySelectorAll(".page"),links=document.querySelectorAll("nav a");
+// Páginas por hash (#inicio, #favs...); #cine, #series, #musica, #mangas y #juegos abren ese arte dentro de #favs
+const pages=document.querySelectorAll(".page"),links=document.querySelectorAll("nav a"),favs=document.querySelectorAll(".fav"),artes=document.querySelectorAll(".artes a");
 function route(){
-  const h=document.getElementById("p-"+location.hash.slice(1))?location.hash.slice(1):"inicio";
+  const id=location.hash.slice(1),fav=document.getElementById("f-"+id);
+  const h=fav?"favs":document.getElementById("p-"+id)?id:"inicio";
   pages.forEach(p=>p.classList.toggle("on",p.id==="p-"+h));
   links.forEach(a=>a.classList.toggle("on",a.hash==="#"+h));
+  document.getElementById("p-favs").classList.toggle("dentro",!!fav);
+  favs.forEach(f=>f.classList.toggle("on",f===fav));
+  artes.forEach(a=>a.classList.toggle("on",a.hash==="#"+id));
   scrollTo(0,0);
 }
 addEventListener("hashchange",route);
 route();
 
+// Flechita: aparece si queda contenido abajo y se va al empezar a bajar
+const baja=document.getElementById("baja");
+function flecha(){
+  baja.classList.toggle("on",scrollY<60&&document.documentElement.scrollHeight-innerHeight-scrollY>140);
+}
+baja.addEventListener("click",()=>scrollBy({top:innerHeight*.75,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+addEventListener("scroll",flecha,{passive:true});
+addEventListener("resize",flecha);
+addEventListener("hashchange",flecha);
+
 // Números de línea: el alto lo pone el CSS; aquí solo se ajusta la cantidad
 const gut=document.getElementById("gut"),lh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lh"));
 let count=0;
 new ResizeObserver(()=>{
+  flecha();
   const n=Math.ceil(document.body.offsetHeight/lh);
   if(n===count)return;count=n;
   gut.textContent=Array.from({length:n},(_,i)=>i).join("\n");

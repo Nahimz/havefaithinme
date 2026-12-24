@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&amp;text=%E6%AD%BB%E5%8D%B1&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,48 +17,39 @@
 
 <div id="gut" aria-hidden="true"></div><div id="corner" aria-hidden="true"></div>
 <img id="mascot" src="images/cat.png" width="62" height="57" alt="">
-<nav aria-label="Navegación principal"><a href="#inicio">HOME</a><a href="#musica">MÚSICA</a><a href="#cine">CINE</a><a href="#memoriam">IN MEMORIAM</a><a href="#contacto">CONTACTO</a></nav>
+<nav aria-label="Navegación principal"><a href="#inicio">HOME</a><a href="#favs">FAVS</a><a href="#memoriam">IN MEMORIAM</a></nav>
 
 <main>
 <section class="page" id="p-inicio">
 <h1>Have faith in me.</h1>
 <div class="cols">
 <div class="txt">
-<p>Aquí va lo que hago, lo que escucho, lo que veo y lo que me importa.</p>
-<p>Vivo en Lima. Me gusta construir cosas, sea una web, un video o una canción.</p>
-<p>Date una vuelta por las secciones. Todo está hecho a mano y a mi manera.</p>
-<p>— Nahim</p>
+<p>Archivo de cosas que me vacilan. (Full larpeo).</p>
+<p><a data-l="soundcloud">SoundCloud</a>&nbsp;&nbsp; <a data-l="spotify">Spotify</a>&nbsp;&nbsp; <a data-l="letterboxd">Letterboxd</a>&nbsp;&nbsp; <a data-l="github">GitHub</a></p>
 </div>
-<div class="photo"><img class="me" src="images/nahim.jpg" width="240" height="240" alt="Nahim, con capucha, de lado"><img class="pop" src="images/changes.jpg" width="240" height="240" loading="lazy" alt="Portada Changes, escalera de líneas blancas sobre negro"></div>
+<div class="photo"><img class="me" src="images/nahim.jpg" width="240" height="240" alt="Nahim, con capucha, de lado"><img class="pop" src="images/deftones.jpg" width="240" height="240" alt="Silueta blanca con gorro caminando de espaldas, contraportada de Deftones"></div>
 </div>
 </section>
 
-<section class="page" id="p-musica">
-<h2>Música</h2>
-<p>Hago música. Es la mitad de este sitio.</p>
-<p>Todo lo que subo está en mi SoundCloud, maquetas y demos.</p>
-<p><a data-l="soundcloud">soundcloud.com/faithinme1</a></p>
-</section>
-
-<section class="page" id="p-cine">
-<h2>Cine</h2>
-<p>La otra mitad son las películas. Lo que veo lo anoto y lo puntúo en Letterboxd.</p>
-<div class="log"><h3><span class="t">Mis cuatro favoritas</span></h3><ol><li>Kill Bill: The Whole Bloody Affair (2004)</li><li>La Haine (1995)</li><li>Heat (1995)</li><li>The Prestige (2006)</li></ol></div>
-<p><a data-l="letterboxd">letterboxd.com/Nahim_</a></p>
+<section class="page" id="p-favs">
+<h2>Favs.</h2>
+<!-- El contenido se edita en js/favs.js -->
+<div class="puertas"><a href="#cine">cine</a><a href="#musica">música</a><a href="#mangas">mangas</a><a href="#juegos">juegos</a><a href="#series">series</a></div>
+<p class="artes"><a href="#favs">← todo</a><a href="#cine">cine</a><a href="#musica">música</a><a href="#mangas">mangas</a><a href="#juegos">juegos</a><a href="#series">series</a></p>
+<section class="fav" id="f-cine" aria-label="cine"><div class="lista"></div><p>Todo lo que veo: <a data-l="letterboxd">letterboxd.com/Nahim_</a></p></section>
+<section class="fav" id="f-musica" aria-label="música"><div class="lista"></div><p>Lo que suena: <a data-l="spotify">mi Spotify</a><br>Lo que hago: <a data-l="soundcloud">soundcloud.com/faithinme1</a></p></section>
+<section class="fav" id="f-mangas" aria-label="mangas"><div class="lista"></div></section>
+<section class="fav" id="f-juegos" aria-label="juegos"><div class="lista"></div></section>
+<section class="fav" id="f-series" aria-label="series"><div class="lista"></div></section>
 </section>
 
 <section class="page" id="p-memoriam">
 <h2>In memoriam.</h2>
 <div class="memo"><img src="images/sachi.jpg" width="400" height="300" loading="lazy" alt="Sachi, gata blanca, echada junto a una cortina"><img src="images/lupito.jpg" width="400" height="300" loading="lazy" alt="Lupito, gato blanco y marrón, enrollado entre hojas de palmera"></div>
 </section>
-
-<section class="page" id="p-contacto">
-<h2>Contacto</h2>
-<p>Si quieres hablar de música, de películas o solo tienes ganas de hacer algo, escríbeme.</p>
-<p><a href="mailto:nahimchavez7@gmail.com">nahimchavez7@gmail.com</a></p>
-<p><a data-l="soundcloud">SoundCloud</a>&nbsp;&nbsp; <a data-l="letterboxd">Letterboxd</a>&nbsp;&nbsp; <a data-l="github">GitHub</a></p>
-</section>
 </main>
+<button id="baja" type="button" aria-label="Hay más abajo, bajar">SIGUE ABAJO <span>↓</span></button>
+<script src="js/favs.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

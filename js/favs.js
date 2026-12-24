@@ -1,0 +1,149 @@
+// FAVS: edita solo esta lista.
+// en: nombre en inglés · es: nombre en español (quítalo si es el mismo) · autor · anio
+// porque: por qué es tu favorito (los de ahora son borradores, cámbialos por los tuyos)
+// img: archivo dentro de images/favs/ (si falta, sale una tapa con el nombre)
+// top:true lo muestra grande y primero
+// atras: contraportada; convierte el disco en vinilo que gira y se da vuelta
+// portada: animación de la portada grande: "corte" (espadazo), "abrir" (se abre en dos) o "muerte" (死)
+// extra: más imágenes, solo para el grande: [archivo, descripción, animación]. La primera va junto al texto
+//   animaciones: bambu, luz, tinta, lentes, siluetas, luna, peligro
+const FAVS={
+  cine:[
+    {top:true,portada:"abrir",en:"Kill Bill: The Whole Bloody Affair",es:"Kill Bill: Todo el sangriento asunto",autor:"Quentin Tarantino",anio:2004,img:"killbill.jpg",
+      extra:[["killbill-2.jpg","Primer plano de la Novia con lentes de sol dorados","lentes"],["killbill-3.jpg","Siluetas peleando con katanas contra una pared amarilla cuadriculada","siluetas"]],
+      porque:"Las dos partes juntas, como una sola venganza. Katanas, anime, western y una banda sonora que no suelta."},
+    {en:"La Haine",es:"El odio",autor:"Mathieu Kassovitz",anio:1995,img:"lahaine.jpg",
+      porque:"Tres amigos, un día y una pistola. En blanco y negro, con la rabia de un barrio que ya no aguanta."},
+    {en:"Heat",es:"Fuego contra fuego",autor:"Michael Mann",anio:1995,img:"heat.jpg",
+      porque:"Policía y ladrón que se entienden mejor entre ellos que con nadie. El tiroteo en la calle y la charla en el café."},
+    {en:"The Prestige",es:"El gran truco",autor:"Christopher Nolan",anio:2006,img:"prestige.jpg",
+      porque:"Dos magos que lo pierden todo por ganarle al otro. La segunda vez que la ves es otra película."},
+  ],
+  musica:[
+    {top:true,en:"Changes",autor:"Lil Peep y Meeting by Chance",anio:2016,img:"changes.jpg",atras:"changes-atras.jpg",
+      porque:"Portada negra, doce canciones y la voz de Peep flotando encima. Para la madrugada."},
+    {top:true,en:"Siempre es hoy",autor:"Gustavo Cerati",anio:2002,img:"siempreeshoy.jpg",atras:"siempreeshoy-atras.jpg",
+      porque:"Cerati soltando las máquinas y jugando. Diecisiete canciones para quedarse en el presente."},
+    {top:true,en:"Diamond Eyes",autor:"Deftones",anio:2010,img:"diamondeyes.jpg",atras:"diamondeyes-atras.jpg",
+      porque:"Pesado y hermoso al mismo tiempo. Un muro de guitarras con Chino cantando como si soñara."},
+    {en:"Lateralus",autor:"Tool",anio:2001,img:"lateralus.jpg",
+      porque:"Un disco que se mueve en espiral. Cada escucha encuentra otra capa."},
+    {en:"Círculo Vicioso",autor:"Granuja",anio:2017,img:"circulovicioso.jpg",
+      porque:"Rap de Medellín, crudo y sin maquillaje. Calle, humo y barras."},
+    {en:"Samurai Champloo Music Record: Impression",autor:"Force of Nature, Nujabes y Fat Jon",anio:2004,img:"impression.jpg",
+      porque:"Beats para caminar solo con audífonos."},
+    {en:"Samurai Champloo Music Record: Departure",autor:"Nujabes y Fat Jon",anio:2004,img:"departure.jpg",
+      porque:"Katanas y boom bap. Nujabes en su punto."},
+  ],
+  mangas:[
+    {top:true,portada:"corte",en:"Vagabond",autor:"Takehiko Inoue",anio:1998,img:"vagabond.jpg",
+      extra:[["vagabond-3.jpg","Musashi de perfil entre cañas de bambú","bambu"],["vagabond-4.jpg","Retrato en tinta, mitad de la cara, mirada fija y pelo blanco sobre negro","tinta"],["vagabond-2.jpg","Mural del rostro de Musashi con manchas de sol encima","luz"]],
+      porque:"El favorito de todos. Musashi sale a buscar ser invencible y en el camino descubre que no era eso. Tinta, silencio y páginas que parecen cuadros."},
+    {en:"Homunculus",autor:"Hideo Yamamoto",anio:2003,img:"homunculus.jpg",
+      porque:"Un hombre que vive en su auto se deja perforar el cráneo y empieza a ver lo que la gente esconde. Incómodo hasta el final."},
+    {en:"Goodnight Punpun",es:"Buenas noches, Punpun",autor:"Inio Asano",anio:2007,img:"punpun.jpg",
+      porque:"Crecer, pero sin adornos. Un pajarito mal dibujado que duele más que cualquier personaje realista."},
+    {en:"A Girl on the Shore",es:"La chica a la orilla del mar",autor:"Inio Asano",anio:2009,img:"girlontheshore.jpg",
+      porque:"Dos chicos que no saben decir lo que sienten, en un pueblo junto al mar. Frío, triste y muy honesto."},
+  ],
+  juegos:[
+    {top:true,portada:"muerte",en:"Sekiro: Shadows Die Twice",autor:"FromSoftware",anio:2019,img:"sekiro.jpg",
+      extra:[["sekiro-2.jpg","Lobo de espaldas en un campo de pasto blanco, bajo la luna llena","luna"],["sekiro-3.jpg","Lobo levanta una espada roja frente a un enemigo envuelto en un rayo","peligro"]],
+      porque:"Puro ritmo: chocar espadas hasta que el otro se quiebre. Te mata mil veces y todas son tu culpa."},
+    {en:"Grand Theft Auto V",autor:"Rockstar North",anio:2013,img:"gtav.jpg",
+      porque:"Los Santos entero para perderse. Tres locos, atracos y horas manejando sin rumbo con la radio puesta."},
+    {en:"Resident Evil 4 Remake",autor:"Capcom",anio:2023,img:"re4.jpg",
+      porque:"El pueblo, la motosierra, el maletín y el mercader. Tensión de principio a fin."},
+    {en:"Call of Duty 4: Modern Warfare",autor:"Infinity Ward",anio:2007,img:"cod4.jpg",
+      porque:"El clásico. Chernóbil con ghillie, el capitán Price y un multijugador que no se olvida."},
+  ],
+  series:[
+    {en:"Neon Genesis Evangelion",autor:"Hideaki Anno",anio:1995,img:"evangelion.jpg",
+      porque:"Empieza con robots gigantes y termina dentro de la cabeza de un chico que no se soporta."},
+    {en:"One Piece",autor:"Eiichiro Oda",anio:1999,img:"onepiece.jpg",
+      porque:"Más de mil capítulos y sigue valiendo la pena. Los amigos, la libertad y el mar."},
+    {en:"Tengen Toppa Gurren Lagann",autor:"Hiroyuki Imaishi",anio:2007,img:"gurrenlagann.jpg",
+      porque:"Perforar el cielo a pura terquedad. Cada capítulo es más grande y más absurdo que el anterior."},
+    {en:"Mr. Robot",autor:"Sam Esmail",anio:2015,img:"mrrobot.jpg",
+      porque:"Paranoia, soledad y una capucha negra. Elliot te habla a ti y no sabes si creerle."},
+    {en:"The Office",autor:"Greg Daniels",anio:2005,img:"theoffice.jpg",
+      porque:"Para volver siempre. Gente rara en una oficina gris que termina siendo tu gente."},
+  ],
+};
+
+function nodo(tag,clase,...hijos){
+  const n=document.createElement(tag);if(clase)n.className=clase;
+  n.append(...hijos);return n;
+}
+// Tapa: el nombre hasta que carga la imagen
+function tapa(nombre,archivo){
+  const t=nodo("div","tapa",nombre);t.setAttribute("aria-hidden","true");
+  if(archivo){
+    const img=new Image();img.alt="";
+    img.onload=()=>t.replaceChildren(img);
+    img.src="images/favs/"+archivo;
+  }
+  return t;
+}
+function foto(archivo,alt="",clase=""){
+  const i=new Image();i.src="images/favs/"+archivo;i.alt=alt;i.className=clase;return i;
+}
+// Portada animada: "corte" y "abrir" son dos mitades y un filo; "muerte" tapa la portada con el 死 de Sekiro
+function portada(f){
+  const b=nodo("button",f.portada+" escena",foto(f.img,"","m1"),foto(f.img,"","m2"),nodo("span","filo"));
+  if(f.portada==="muerte")b.replaceChildren(foto(f.img),kanji("死"));
+  b.type="button";b.setAttribute("aria-label","Animar la portada de "+f.en);return b;
+}
+function kanji(k){
+  const s=nodo("span","kanji",k);s.lang="ja";s.setAttribute("aria-hidden","true");return s;
+}
+// Discos: funda con portada y contraportada, y el vinilo asomando
+function disco(f){
+  const vinilo=nodo("span","vinilo",foto(f.img)),b=nodo("button","disco",vinilo,nodo("span","funda",foto(f.img),foto(f.atras,"","atras")));
+  b.type="button";b.setAttribute("aria-label","Ver la contraportada de "+f.en);b.setAttribute("aria-pressed","false");
+  b.onclick=()=>b.setAttribute("aria-pressed",b.classList.toggle("vuelta"));
+  return b;
+}
+const PARTICULAS={bambu:9,luna:9,peligro:9};
+function extra([archivo,alt,tipo]){
+  const d=nodo("div","cuadro escena "+tipo,foto(archivo,alt));
+  for(let i=0;i<(PARTICULAS[tipo]||0);i++)d.append(nodo("i",""));
+  if(tipo==="peligro")d.append(kanji("危"));
+  return d;
+}
+for(const [k,items] of Object.entries(FAVS)){
+  // puerta en la portada de Favs
+  const puerta=document.querySelector(`.puertas a[href="#${k}"]`),nombre=puerta.textContent;
+  puerta.replaceChildren(tapa("",items[0]?.img),nombre);
+  // contenido
+  const box=document.querySelector(`#f-${k} .lista`);
+  if(!items.length)box.replaceWith(nodo("p","","Pronto."));
+  for(const f of items){
+    const info=nodo("div","info",nodo("h3","",f.en));
+    if(f.es)info.append(nodo("p","es",f.es));
+    info.append(nodo("p","autor",`${f.autor}, ${f.anio}`),nodo("p","",f.porque));
+    const obra=nodo("article","obra"+(f.top?" top":"")+(f.atras?" con-disco":""),f.portada?portada(f):f.atras?disco(f):tapa(f.en,f.img),info);
+    if(f.extra){
+      const [primera,...resto]=f.extra.map(extra);
+      info.append(primera);obra.append(nodo("div","extra",...resto));
+    }
+    if(f.atras){                                    // los discos grandes van juntos, en fila
+      let fila=box.querySelector(".discos");
+      if(!fila)box.append(fila=nodo("div","discos"));
+      fila.append(obra);
+    }else box.append(obra);
+  }
+}
+// Las escenas arrancan al verse y se repiten al pasar el mouse o tocarlas
+const verEscena=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("zas",e.isIntersecting)),{threshold:.35});
+document.querySelectorAll(".escena").forEach(el=>{
+  let ultima=0;
+  const repetir=()=>{
+    if(el.matches(".bambu,.luna,.luz")||performance.now()-ultima<1500)return;
+    ultima=performance.now();
+    el.classList.remove("zas");void el.offsetWidth;el.classList.add("zas");
+  };
+  el.addEventListener("pointerenter",repetir);
+  el.addEventListener("click",repetir);
+  verEscena.observe(el);
+});

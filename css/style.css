@@ -1,5 +1,5 @@
 /* Have faith in me — rejilla de líneas de 17.6px */
-:root{--bg:#11130d;--gutbg:#1a1d13;--nav:#171a11;--navhov:#262a1a;--txt:#a6a88c;--head:#dcd7bd;--link:#b8a45e;--rust:#cf5f33;--dim:#73785a;--line:#3f452b;--sub:#b4734a;--lh:17.6px;--gut:50px;--side:20px;--mono:ui-monospace,Consolas,Menlo,"Courier New",monospace;--serif:"IM Fell English",Georgia,serif}
+:root{--bg:#070606;--gutbg:#0d0b0b;--nav:#0a0909;--navhov:#1a1312;--txt:#98918a;--head:#ddd6cb;--link:#b59a78;--rust:#b3231b;--dim:#77706a;--line:#2a2220;--sub:#9c4a3c;--lh:17.6px;--gut:50px;--side:20px;--mono:ui-monospace,Consolas,Menlo,"Courier New",monospace;--serif:"IM Fell English",Georgia,serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;position:relative;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--txt);font:12px/var(--lh) var(--mono);overflow-x:hidden}
 img{display:block;max-width:100%}
@@ -9,8 +9,8 @@ a:not([href]){opacity:.5;cursor:default}
 :focus-visible{outline:1px dashed var(--link);outline-offset:3px}
 
 /* suciedad: grano animado (solo transform, no repinta) y bordes quemados */
-body::after{content:"";position:fixed;inset:-60px;pointer-events:none;z-index:50;opacity:.14;mix-blend-mode:screen;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .72 0 0 0 0 .74 0 0 0 0 .54 0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");animation:grain .8s steps(4) infinite}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:19;background:radial-gradient(ellipse at 60% 40%,transparent 45%,#000000a6),radial-gradient(circle at 92% 88%,#4a521c26,transparent 35%)}
+body::after{content:"";position:fixed;inset:-60px;pointer-events:none;z-index:50;opacity:.08;mix-blend-mode:screen;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .72 0 0 0 0 .68 0 0 0 0 .64 0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");animation:grain .8s steps(4) infinite}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:19;background:radial-gradient(ellipse at 60% 40%,transparent 45%,#000000a6),radial-gradient(circle at 92% 88%,#4a0f0c26,transparent 35%)}
 @keyframes grain{25%{transform:translate(-40px,30px)}50%{transform:translate(30px,-50px)}75%{transform:translate(-20px,-10px)}}
 
 /* entrada */
@@ -20,7 +20,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:19;ba
 @keyframes glitch{33%{transform:translate(-5px,2px) skewX(6deg)}66%{transform:translate(5px,-2px)}100%{transform:scale(1.1)}}
 
 /* marco: barra de números de línea + menú */
-#gut{position:absolute;inset:0 auto 0 0;width:var(--gut);z-index:20;padding-right:15px;overflow:hidden;text-align:right;color:var(--dim);user-select:none;white-space:pre;background:var(--gutbg) linear-gradient(90deg,transparent 35px,#353b23 35px 36px,transparent 36px 38px,#353b23 38px 39px,transparent 39px)}
+#gut{position:absolute;inset:0 auto 0 0;width:var(--gut);z-index:20;padding-right:15px;overflow:hidden;text-align:right;color:var(--dim);user-select:none;white-space:pre;background:var(--gutbg) linear-gradient(90deg,transparent 35px,#2a2220 35px 36px,transparent 36px 38px,#2a2220 38px 39px,transparent 39px)}
 #corner{position:fixed;left:0;top:0;width:var(--gut);height:26px;z-index:31;background:var(--navhov)}
 nav{position:fixed;left:var(--gut);right:0;top:0;z-index:30;display:flex;padding-left:30px;overflow-x:auto;white-space:nowrap;background:var(--nav);font:12px/16px var(--mono);scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
@@ -30,7 +30,7 @@ nav a.on{box-shadow:inset 0 -1px var(--rust)}
 #mascot{position:fixed;left:30px;bottom:6px;z-index:35;width:62px;height:auto;opacity:.9}
 #mascot:hover{animation:glitch .3s steps(3)}
 
-main{max-width:1020px;padding:calc(var(--lh)*2) 20px calc(var(--lh)*6) 90px}
+main{max-width:1020px;overflow-x:clip;padding:calc(var(--lh)*2) 20px calc(var(--lh)*6) 90px}
 .page{display:none}
 .page.on{display:block;animation:in .35s steps(5)}
 @keyframes in{from{opacity:0;transform:translateX(-6px)}}
@@ -57,9 +57,176 @@ p{margin:0 0 var(--lh)}
 ol{margin:0 0 var(--lh);padding:0;list-style:none;counter-reset:t}
 li::before{counter-increment:t;content:counter(t) ". "}
 
+/* favs: primero las puertas; dentro, un solo arte a la vez (--f = formato de la tapa) */
+.puertas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--lh) 14px}
+.puertas a{--f:2/3;color:var(--head);font:22px/calc(var(--lh)*1.5) var(--serif)}
+.puertas a:hover{color:var(--rust)}
+.artes{display:none;flex-wrap:wrap;gap:0 22px;margin-bottom:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*.5);border-bottom:1px solid var(--line)}
+.artes a{color:var(--dim)}
+.artes a:hover,.artes a.on{color:var(--head)}
+.artes a.on{box-shadow:0 1px var(--rust)}
+.dentro .artes{display:flex}
+.dentro .puertas,.fav{display:none}
+.fav.on{display:block;animation:in .35s steps(5)}
+#f-cine,#f-series,#f-juegos{--f:2/3}
+#f-musica{--f:1}
+#f-mangas{--f:7/10}
+.tapa{display:flex;align-items:flex-end;aspect-ratio:var(--f);margin-bottom:calc(var(--lh)*.5);padding:12px;overflow:hidden;border:1px solid var(--line);border-radius:2px;background:var(--gutbg);color:var(--head);font:22px/1.1 var(--serif);overflow-wrap:anywhere}
+.tapa:has(img){padding:0}
+.tapa img{width:100%;height:100%;object-fit:cover}
+.tapa img,.corte,.abrir,.muerte,.cuadro,.disco img{filter:grayscale(.12) contrast(1.05) brightness(.88)}
+.puertas a:hover img,.obra:hover .tapa img,.corte:hover,.abrir:hover,.muerte:hover,.cuadro:hover,.disco:hover img{filter:none}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--lh)*2) 28px;margin-bottom:calc(var(--lh)*2)}
+.obra{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+.obra h3{margin:0;color:var(--head)}
+.obra .es{margin:0;color:var(--dim)}
+.autor{color:var(--sub)}
+.obra.top{grid-column:1/-1;grid-template-columns:320px minmax(0,1fr);gap:28px;padding-bottom:calc(var(--lh)*2);border-bottom:1px solid var(--line)}
+.top h3{font:44px/calc(var(--lh)*3) var(--serif)}
+.top .info{align-self:start}
+.extra{grid-column:1/-1;display:flex;gap:14px}
+.cuadro{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:2px;background:#070606}
+.cuadro img{display:block;width:100%;height:100%;object-fit:cover}
+.kanji{position:absolute;inset:0;display:grid;place-items:center;font-family:"Yuji Boku","Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","MS Mincho",serif;font-weight:700;line-height:1;opacity:0;pointer-events:none}
+/* partículas: --x, --t y --d dan a cada una su lugar y su ritmo */
+.cuadro i{position:absolute;opacity:0;pointer-events:none}
+.cuadro i:nth-of-type(1){--x:15%;--t:6s;--d:0s}
+.cuadro i:nth-of-type(2){--x:35%;--t:8s;--d:1.5s}
+.cuadro i:nth-of-type(3){--x:55%;--t:7s;--d:3s}
+.cuadro i:nth-of-type(4){--x:75%;--t:9s;--d:.6s}
+.cuadro i:nth-of-type(5){--x:92%;--t:6.5s;--d:2.2s}
+.cuadro i:nth-of-type(6){--x:8%;--t:7.5s;--d:4s}
+.cuadro i:nth-of-type(7){--x:65%;--t:8.5s;--d:5s}
+.cuadro i:nth-of-type(8){--x:85%;--t:9s;--d:1s}
+.cuadro i:nth-of-type(9){--x:45%;--t:6.8s;--d:4.6s}
+
+/* Escenas: sin .zas todo queda quieto y entero */
+.corte,.abrir,.muerte,.disco{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.corte{aspect-ratio:7/10}
+.abrir,.muerte{aspect-ratio:2/3}
+.corte img,.abrir img,.muerte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.filo{position:absolute}
+
+/* vagabond, portada: espadazo en diagonal */
+.corte::before{content:"";position:absolute;inset:0 15px;background:linear-gradient(155deg,transparent 40%,#5c0d09 48% 52%,transparent 60%)}
+.corte .m1{clip-path:polygon(0 0,100% 0,100% 28%,0 66%)}
+.corte .m2{clip-path:polygon(0 65.8%,100% 27.8%,100% 100%,0 100%)}
+.corte .filo{left:-12%;top:47%;width:124%;height:2px;background:linear-gradient(90deg,transparent,#fff 25% 75%,transparent);transform:rotate(-28.5deg) scaleX(0)}
+.zas .filo{animation:filo .5s .5s cubic-bezier(.7,0,.2,1)}
+.zas .m1{animation:m1 2.4s .72s cubic-bezier(.2,.9,.2,1)}
+.zas .m2{animation:m2 2.4s .72s cubic-bezier(.2,.9,.2,1)}
+@keyframes filo{0%{transform:rotate(-28.5deg) scaleX(0);transform-origin:0 50%}45%{transform:rotate(-28.5deg) scaleX(1);transform-origin:0 50%}46%{transform:rotate(-28.5deg) scaleX(1);transform-origin:100% 50%}100%{transform:rotate(-28.5deg) scaleX(0);transform-origin:100% 50%}}
+@keyframes m1{18%,62%{transform:translate(14px,-16px)}85%,100%{transform:none}}
+@keyframes m2{18%,62%{transform:translate(-14px,12px)}85%,100%{transform:none}}
+
+/* vagabond, bambú: viento y hojas */
+.bambu{aspect-ratio:735/447}
+.bambu img{transform:scale(1.12)}
+.zas.bambu img{animation:viento 14s ease-in-out infinite alternate}
+@keyframes viento{from{transform:scale(1.12) translate(-4%,2%)}to{transform:scale(1.18) translate(4%,-2%)}}
+.bambu i{left:calc(var(--x) + 20%);top:-8%;width:20px;height:8px;border-radius:0 100% 0 100%;background:#c3d06a}
+.zas.bambu i{animation:hoja var(--t) var(--d) linear infinite}
+@keyframes hoja{0%{opacity:0;transform:none}8%,85%{opacity:.9}100%{opacity:0;transform:translate(-190px,390px) rotate(760deg)}}
+
+/* vagabond, tinta: entra en negativo y se da vuelta */
+.tinta{flex:1;aspect-ratio:1}
+.zas.tinta img{animation:tinta 1.5s cubic-bezier(.7,0,.2,1)}
+@keyframes tinta{0%{clip-path:polygon(0 0,0 0,0 100%,0 100%);filter:invert(1)}60%{clip-path:polygon(0 0,125% 0,100% 100%,0 100%);filter:invert(1)}78%{filter:invert(1)}79%,100%{filter:none}}
+
+/* vagabond, mural: el sol se mueve entre las hojas */
+.luz{flex:1.499;aspect-ratio:640/427}
+.luz::after{content:"";position:absolute;inset:-25%;mix-blend-mode:soft-light;opacity:.55;background:radial-gradient(ellipse 9% 16% at 30% 40%,#fff,transparent),radial-gradient(ellipse 6% 12% at 45% 62%,#fff,transparent),radial-gradient(ellipse 11% 14% at 62% 35%,#fff,transparent),radial-gradient(ellipse 7% 18% at 70% 66%,#fff,transparent),radial-gradient(ellipse 60% 50% at 20% 80%,#000,transparent)}
+.zas.luz::after{animation:sol 7s ease-in-out infinite alternate}
+@keyframes sol{0%{transform:translate(-6%,-3%) rotate(-3deg);opacity:.35}35%{opacity:.9}60%{opacity:.5}100%{transform:translate(8%,5%) rotate(4deg);opacity:.95}}
+
+/* kill bill, portada: la katana la abre en dos; atrás, el traje amarillo */
+.abrir::before{content:"";position:absolute;inset:1px 20px;background:linear-gradient(90deg,#e3b505 47%,#0a0909 47% 55%,#e3b505 55%)}
+.abrir .m1{clip-path:inset(0 49% 0 0)}
+.abrir .m2{clip-path:inset(0 0 0 50.9%)}
+.abrir .filo{left:51%;top:-6%;width:2px;height:112%;background:linear-gradient(transparent,#fff 20% 80%,transparent);transform:scaleY(0)}
+.zas.abrir .filo{animation-name:caer}
+.zas.abrir .m1{animation-name:izq}
+.zas.abrir .m2{animation-name:der}
+@keyframes caer{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:scaleY(1);transform-origin:50% 0}46%{transform:scaleY(1);transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+@keyframes izq{18%,62%{transform:translate(-20px,8px)}85%,100%{transform:none}}
+@keyframes der{18%,62%{transform:translate(20px,-8px)}85%,100%{transform:none}}
+
+/* kill bill, lentes: la sirena tiñe la cara y un brillo cruza los cristales */
+.lentes{aspect-ratio:1200/500}
+.lentes::before,.lentes::after{content:"";position:absolute;inset:0;z-index:1;opacity:0}
+.lentes::before{background:#e0150c;mix-blend-mode:overlay}
+.lentes::after{--l:radial-gradient(ellipse 12% 20% at 23.2% 13%,#000 97%,#0000),radial-gradient(ellipse 12.2% 22% at 55.8% 35%,#000 97%,#0000);-webkit-mask:var(--l);mask:var(--l);background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%) no-repeat 130% 0/250% 100%;mix-blend-mode:screen}
+.zas.lentes img{animation:aparecer 1s steps(5)}
+.zas.lentes::before{animation:sirena 2.6s 1s ease-in-out}
+.zas.lentes::after{animation:brillo 5s 3.4s ease-in-out infinite}
+@keyframes sirena{0%,50%,100%{opacity:0}22%,75%{opacity:.85}}
+@keyframes aparecer{from{filter:brightness(0) contrast(1.6)}}
+@keyframes brillo{0%{opacity:1;background-position:130% 0}40%,100%{opacity:1;background-position:-30% 0}}
+
+/* kill bill, siluetas: se va la luz y queda el amarillo */
+.siluetas{flex:1;aspect-ratio:1200/497}
+.zas.siluetas img{animation:apagon 1.8s steps(1),acercar 16s 1.8s ease-in-out infinite alternate}
+@keyframes apagon{0%{filter:grayscale(1) brightness(1.9)}35%{filter:brightness(0)}52%{filter:brightness(.6)}60%{filter:brightness(0)}78%,100%{filter:none}}
+@keyframes acercar{to{transform:scale(1.07)}}
+
+/* sekiro, portada: muerte y resurrección */
+.muerte{overflow:hidden;border-radius:2px}
+.muerte .kanji{color:#c5160f;font-size:190px;text-shadow:0 0 26px #c5160f99}
+.zas.muerte img{animation:morir 3.4s .5s}
+.zas.muerte .kanji{animation:kanji 3.4s .5s}
+@keyframes morir{12%,62%{filter:grayscale(1) brightness(.16)}80%{filter:brightness(1.7) saturate(1.5)}100%{filter:none}}
+@keyframes kanji{0%,8%{opacity:0;transform:scale(1.35)}18%,58%{opacity:1;transform:none}70%,100%{opacity:0;transform:scale(1.04)}}
+
+/* sekiro, luna: late la luna y el viento se lleva el pasto */
+.luna{aspect-ratio:16/9}
+.luna img,.luna::after{transform-origin:22.6% 14.5%}
+.luna::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22.6% 14.5%,#e8efe4 0,#cfe0dc66 5%,transparent 17%);mix-blend-mode:screen;opacity:.15}
+.zas.luna img{animation:acercar 14s ease-in-out infinite alternate}
+.zas.luna::after{animation:acercar 14s ease-in-out infinite alternate,latir 5s ease-in-out infinite alternate}
+@keyframes latir{to{opacity:.75}}
+.luna i{right:-6%;top:var(--x);width:22px;height:2px;border-radius:50%;background:#dfe6dc}
+.zas.luna i{animation:soplar var(--t) var(--d) linear infinite}
+@keyframes soplar{0%{opacity:0;transform:none}10%,85%{opacity:.75}50%{transform:translate(-330px,18px) rotate(-14deg)}100%{opacity:0;transform:translate(-680px,-26px) rotate(12deg)}}
+
+/* sekiro, duelo: 危, el rayo y las brasas */
+.peligro{flex:1;aspect-ratio:1200/543}
+.peligro .kanji{color:#e01d14;font-size:clamp(90px,17vw,190px);text-shadow:0 0 30px #e01d14}
+.zas.peligro .kanji{animation:peligro 1.1s .4s}
+.zas.peligro img{animation:rayo 1.4s 1.25s,golpe .4s 1.3s}
+@keyframes peligro{0%{opacity:0;transform:scale(1.6)}18%,60%{opacity:1;transform:none}100%{opacity:0;transform:scale(.96)}}
+@keyframes rayo{0%{filter:brightness(2.6) contrast(1.2)}25%{filter:brightness(.7)}40%{filter:brightness(1.7)}100%{filter:none}}
+@keyframes golpe{0%,100%{transform:none}25%{transform:scale(1.02) translate(-6px,4px)}60%{transform:scale(1.02) translate(5px,-3px)}}
+.peligro i{left:var(--x);bottom:-3%;width:4px;height:4px;border-radius:50%;background:#ff4a34;box-shadow:0 0 8px 2px #ff2a1a}
+.zas.peligro i{animation:brasa var(--t) var(--d) linear infinite}
+@keyframes brasa{0%{opacity:0;transform:none}12%,70%{opacity:.9}50%{transform:translate(26px,-200px)}100%{opacity:0;transform:translate(-14px,-420px)}}
+
+/* discos: el vinilo gira y la funda se da vuelta con el mouse o al tocarla */
+.discos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:calc(var(--lh)*2);border-bottom:1px solid var(--line)}
+.con-disco.top{grid-column:auto;align-content:start;grid-template-columns:minmax(0,1fr);gap:var(--lh);padding:0;border:0}
+.con-disco h3{font-size:30px}
+.disco{width:74.4%;aspect-ratio:1;perspective:1200px}
+.vinilo{position:absolute;inset:2%;overflow:hidden;border-radius:50%;transform:translateX(34%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.on .vinilo{animation:salir .9s .3s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes salir{from{transform:none}}
+.vinilo::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff0 0 8%,#ffffff2e 12%,#fff0 17% 56%,#ffffff24 62%,#fff0 67%),repeating-radial-gradient(#0c0b0b 0 2px,#1b1818 3px 4px);border:1px solid var(--line);animation:girar 5s linear infinite}
+.vinilo img{position:absolute;inset:33%;width:34%;height:34%;border-radius:50%;object-fit:cover;animation:girar 5s linear infinite}
+@keyframes girar{to{transform:rotate(1turn)}}
+.funda{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.funda img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050708;border:1px solid var(--line);border-radius:2px;backface-visibility:hidden}
+.funda .atras{transform:rotateY(180deg)}
+.disco.vuelta .funda{transform:rotateY(180deg)}
+@media (hover:hover){.disco:hover .funda{transform:rotateY(180deg)}.disco:hover .vinilo{transform:translateX(40%)}}
+
 /* in memoriam */
 .memo{display:flex;flex-wrap:wrap;gap:22px}
 .memo img{width:400px;height:auto;aspect-ratio:4/3;border-radius:2px;filter:saturate(.75) contrast(1.05)}
+
+/* indicador de scroll: una pestaña como las del menú, pegada abajo; la flecha parpadea como cursor */
+#baja{position:fixed;left:calc(var(--gut) + 50px);bottom:0;z-index:32;padding:5px 10px;border:0;background:var(--navhov);box-shadow:inset 0 1px var(--rust);color:var(--head);font:12px/16px var(--mono);cursor:pointer;visibility:hidden}
+#baja.on{visibility:visible}
+#baja:hover,#baja span{color:var(--rust)}
+#baja span{animation:cursor 1.2s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
 
 @media (max-width:640px){
   :root{--gut:40px;--side:0px}
@@ -68,5 +235,14 @@ li::before{counter-increment:t;content:counter(t) ". "}
   main{padding:calc(var(--lh)*2) 14px calc(var(--lh)*6) 56px}
   h1,h2{font-size:28px;line-height:calc(var(--lh)*2.5)}
   #mascot{left:4px;width:32px}
+  #baja{left:56px}
+  .discos{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rust) transparent;scroll-snap-type:x mandatory}
+  .discos .obra{flex:none;width:78%;scroll-snap-align:start}
+  .puertas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .artes{gap:0 14px}
+  .lista,.obra.top{grid-template-columns:minmax(0,1fr)}
+  .extra{flex-direction:column}
+  .extra .cuadro{flex:none}
+  .obra{grid-template-columns:110px minmax(0,1fr);gap:14px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
