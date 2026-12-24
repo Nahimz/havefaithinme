@@ -4,6 +4,7 @@
 // img: archivo dentro de images/favs/ (si falta, sale una tapa con el nombre)
 // top:true lo muestra grande y primero
 // atras: contraportada; convierte el disco en vinilo que gira y se da vuelta
+// spotify: enlace que se abre al hacer clic en el disco (solo los que tienen atras)
 // portada: animación de la portada grande: "corte" (espadazo), "abrir" (se abre en dos) o "muerte" (死)
 // extra: más imágenes, solo para el grande: [archivo, descripción, animación]. La primera va junto al texto
 //   animaciones: bambu, luz, tinta, lentes, siluetas, luna, peligro
@@ -20,54 +21,60 @@ const FAVS={
       porque:"El mejor plot twist que he visto, trama excepcional y Christian Bale es demasiado, de mis actores favs."},
   ],
   musica:[
-    {top:true,en:"Changes",autor:"Lil Peep y Meeting by Chance",anio:2016,img:"changes.jpg",atras:"changes-atras.jpg",
+    {top:true,en:"Changes",autor:"Lil Peep y Meeting by Chance",anio:2016,img:"changes.jpg",atras:"changes-atras.jpg",spotify:"https://open.spotify.com/album/3PE5Orjcbkojb1KuTs33nX",
       porque:"Simplemente perfecto. Un álbum sin skips. Es demasiado profundo lo que significa Lil Pepiño para mí y para mi historia como persona. Este álbum, concretamente, fue uno de los últimos que escuché a profundidad. Básicamente, me identifiqué mucho con el significado de las canciones. Realmente, cada canción representa una parte de mí, una parte específica de lo que siento."},
-    {top:true,en:"Siempre es hoy",autor:"Gustavo Cerati",anio:2002,img:"siempreeshoy.jpg",atras:"siempreeshoy-atras.jpg",
+    {top:true,en:"Siempre es hoy",autor:"Gustavo Cerati",anio:2002,img:"siempreeshoy.jpg",atras:"siempreeshoy-atras.jpg",spotify:"https://open.spotify.com/album/46Yq9oqsaZJb9ahoMk9iVd",
       porque:"El amor plasmado en un álbum. Es simplemente hermoso e inexplicable cómo Cerati logra transmitir el amor en sus distintas formas y matices. Es uno de mis álbumes favoritos porque, mientras lo escuchaba, estaba experimentando por primera vez el amor en su estado más genuino y puro. Es inevitable escuchar sus canciones y no volver a aquellos momentos. Quizás por eso lo he dejado de escuchar, cada melodía me transporta a una etapa de mi vida que guardo con mucho cariño. Es como ver un álbum de fotografías, lleno de emociones, experiencias y recuerdos. A pesar de la nostalgia que me genera, le tengo un aprecio enorme a esta etapa y a todo lo que significó para mí."},
-    {top:true,en:"Diamond Eyes",autor:"Deftones",anio:2010,img:"diamondeyes.jpg",atras:"diamondeyes-atras.jpg",
+    {top:true,en:"Diamond Eyes",autor:"Deftones",anio:2010,img:"diamondeyes.jpg",atras:"diamondeyes-atras.jpg",spotify:"https://open.spotify.com/album/4RQnFSkkZlA65Xxchhnaha",
       porque:"Pesado y hermoso al mismo tiempo. Otro álbum increíble de una de mis bandas favoritas. Le tengo un cariño especial por la nostalgia que me genera, ya que fue uno de los primeros que escuché de la banda y porque me hacia expresar sentimientos fuertes y profundos que simplemente no podía expresar. Es un álbum que explora el amor, la intimidad y las emociones más intensas de una conexión humana. Tiene una sensibilidad particular, capaz de transmitir tanto la vulnerabilidad como la intensidad de esos sentimientos."},
+    {en:"Koi No Yokan",autor:"Deftones",anio:2012,img:"koinoyokan.jpg",
+      porque:"Por Entombed. Suena a quedarse quieto al lado de alguien y no necesitar nada más."},
     {en:"Lateralus",autor:"Tool",anio:2001,img:"lateralus.jpg",
-      porque:"Un disco que se mueve en espiral. Cada escucha encuentra otra capa."},
+      porque:"Meta puro, metal progresivo demasiado hermoso."},
     {en:"Círculo Vicioso",autor:"Granuja",anio:2017,img:"circulovicioso.jpg",
-      porque:"Rap de Medellín, crudo y sin maquillaje. Calle, humo y barras."},
+      porque:"Rap de Medellín, crudo y sin maquillaje, importante para mi desarrollo de mi gusto del hiphop."},
     {en:"Samurai Champloo Music Record: Impression",autor:"Force of Nature, Nujabes y Fat Jon",anio:2004,img:"impression.jpg",
-      porque:"Beats para caminar solo con audífonos."},
+      porque:"La colaboracion de Nujabes simplemente hermoso, y todos los artistas represantan tan bien la cultura japonesa hiphop."},
     {en:"Samurai Champloo Music Record: Departure",autor:"Nujabes y Fat Jon",anio:2004,img:"departure.jpg",
-      porque:"Katanas y boom bap. Nujabes en su punto."},
+      porque:"Igual con el album anterior, hip hop de Nujabes puro, Force of Nature lo hace tan bien, me hacer recordar mucho a Vagabond."},
   ],
   mangas:[
     {top:true,portada:"corte",en:"Vagabond",autor:"Takehiko Inoue",anio:1998,img:"vagabond.jpg",
       extra:[["vagabond-3.jpg","Musashi de perfil entre cañas de bambú","bambu"],["vagabond-4.jpg","Retrato en tinta, mitad de la cara, mirada fija y pelo blanco sobre negro","tinta"],["vagabond-2.jpg","Mural del rostro de Musashi con manchas de sol encima","luz"]],
-      porque:"El favorito de todos. Musashi sale a buscar ser invencible y en el camino descubre que no era eso. Tinta, silencio y páginas que parecen cuadros."},
+      porque:"Probablemente, gracias a este manga sigo aquí. El desarrollo del protagonista y la metáfora de la búsqueda de la invencibilidad me marcaron profundamente. Llegó a mi vida durante una de las etapas más nubladas y pesimistas que he atravesado, y se sintió como un rayo de sol en medio de todo. Gracias a esta obra, encontré una nueva perspectiva sobre la fortaleza, aprendí a ser más fuerte espiritualmente y crecí como persona. Es una historia que dejó una huella en mí ser."},
     {en:"Homunculus",autor:"Hideo Yamamoto",anio:2003,img:"homunculus.jpg",
-      porque:"Un hombre que vive en su auto se deja perforar el cráneo y empieza a ver lo que la gente esconde. Incómodo hasta el final."},
+      porque:"Un plot twist increíble y una obra igual de significativa para mí. Me hizo reflexionar sobre la superficialidad del mundo y, al mismo tiempo, conecté profundamente con su representación de la soledad y el pesimismo. Es una historia que me hizo cuestionar muchas cosas y con la que llegué a identificarme en distintos aspectos. Una obra hermosa que dejó una huella importante en mí."},
     {en:"Goodnight Punpun",es:"Buenas noches, Punpun",autor:"Inio Asano",anio:2007,img:"punpun.jpg",
-      porque:"Crecer, pero sin adornos. Un pajarito mal dibujado que duele más que cualquier personaje realista."},
+      porque:"Qué decir. Es prácticamente el reflejo del pesimismo que marcó mi adolescencia. No podría decir que fue un error leerlo en aquella época, porque, dejando de lado los aspectos negativos, realmente me enseñó mucho sobre la conexión humana, la soledad, el egoísmo y la importancia de redimirse como persona. Una obra que me dejó muchas enseñanzas y cuyo final me parece simplemente hermoso."},
     {en:"A Girl on the Shore",es:"La chica a la orilla del mar",autor:"Inio Asano",anio:2009,img:"girlontheshore.jpg",
-      porque:"Dos chicos que no saben decir lo que sienten, en un pueblo junto al mar. Frío, triste y muy honesto."},
+      porque:"Una obra realmente importante para mí. El desarrollo de la relación entre los personajes principales es complejo y, en muchos aspectos, bastante realista. La releí varias veces durante aquella etapa y, en cada ocasión, me llevó a reflexionar y a sentirme identificado con lo que transmite. También me genera mucha nostalgia, porque me recuerda a una época en la que descubrí la belleza de la intimidad, la complicidad y la conexión genuina con otra persona. Más allá de sus aspectos dolorosos, es una obra que me hace recordar lo bonito que puede ser compartir sentimientos y experiencias con alguien."},
   ],
   juegos:[
     {top:true,portada:"muerte",en:"Sekiro: Shadows Die Twice",autor:"FromSoftware",anio:2019,img:"sekiro.jpg",
       extra:[["sekiro-2.jpg","Lobo de espaldas en un campo de pasto blanco, bajo la luna llena","luna"],["sekiro-3.jpg","Lobo levanta una espada roja frente a un enemigo envuelto en un rayo","peligro"]],
-      porque:"Puro ritmo: chocar espadas hasta que el otro se quiebre. Te mata mil veces y todas son tu culpa."},
+      porque:"Un juego hermoso, con un diseño espectacular y una banda sonora simplemente perfecta. Sus mecánicas y la fluidez del combate hacen que uno llegue a sentirse completamente conectado con el personaje, como si ambos fueran uno solo."},
     {en:"Grand Theft Auto V",autor:"Rockstar North",anio:2013,img:"gtav.jpg",
-      porque:"Los Santos entero para perderse. Tres locos, atracos y horas manejando sin rumbo con la radio puesta."},
+      porque:"Historia perfecta, mucha nostalgia, si fuera una pelicula seria de igual manera seria de mis favs."},
     {en:"Resident Evil 4 Remake",autor:"Capcom",anio:2023,img:"re4.jpg",
-      porque:"El pueblo, la motosierra, el maletín y el mercader. Tensión de principio a fin."},
+      porque:"Papa LeonGOD, un chad, el juego que me hizo amar el terror, a pesar de que me daba miedo, historia increible."},
     {en:"Call of Duty 4: Modern Warfare",autor:"Infinity Ward",anio:2007,img:"cod4.jpg",
-      porque:"El clásico. Chernóbil con ghillie, el capitán Price y un multijugador que no se olvida."},
+      porque:"Uno de mis primeros juegos que termine y senti profundamente, historia increible, mecanica de igual forma, y la nostalgia que me genera es demasiado."},
+    {en:"Call of Duty: Modern Warfare 2",autor:"Infinity Ward",anio:2009,img:"mw2.jpg",
+      porque:"El clásico, el de 2009. Ghost, Soap y Price, y una traición que todavía duele."},
   ],
   series:[
     {en:"Neon Genesis Evangelion",autor:"Hideaki Anno",anio:1995,img:"evangelion.jpg",
-      porque:"Empieza con robots gigantes y termina dentro de la cabeza de un chico que no se soporta."},
+      porque:"El significado profundo de este anime es simplemente hermoso, de igual manera una de las piezas de arte mas importantes para mi desarrollo como persona desde la adolescencia."},
     {en:"One Piece",autor:"Eiichiro Oda",anio:1999,img:"onepiece.jpg",
-      porque:"Más de mil capítulos y sigue valiendo la pena. Los amigos, la libertad y el mar."},
+      porque:"Uno de mis favoritos desde niño, gracias a mi padre, Luffy como protagonista simplemente hermoso."},
     {en:"Tengen Toppa Gurren Lagann",autor:"Hiroyuki Imaishi",anio:2007,img:"gurrenlagann.jpg",
-      porque:"Perforar el cielo a pura terquedad. Cada capítulo es más grande y más absurdo que el anterior."},
+      porque:"Significado que me gusta y disfrute mucho el anime, historia hermosa y personajes increibles."},
+    {en:"Samurai Champloo",autor:"Shinichirō Watanabe",anio:2004,img:"samuraichamploo.jpg",
+      porque:"Samuráis con hip hop, y la música de Nujabes encima. Una mezcla que no debería funcionar y es perfecta."},
     {en:"Mr. Robot",autor:"Sam Esmail",anio:2015,img:"mrrobot.jpg",
-      porque:"Paranoia, soledad y una capucha negra. Elliot te habla a ti y no sabes si creerle."},
+      porque:"La soledad, paranoia y desconfianza en una serie, muy piola el uso de la tecnologia y el significado de la serie."},
     {en:"The Office",autor:"Greg Daniels",anio:2005,img:"theoffice.jpg",
-      porque:"Para volver siempre. Gente rara en una oficina gris que termina siendo tu gente."},
+      porque:"Entre por la conexion de Jim y Pam, al final sali con ganas de luchar por amor y cagandome de risa."},
   ],
 };
 
@@ -97,12 +104,18 @@ function portada(f){
 function kanji(k){
   const s=nodo("span","kanji",k);s.lang="ja";s.setAttribute("aria-hidden","true");return s;
 }
-// Discos: funda con portada y contraportada, y el vinilo asomando
+// Discos: funda con portada y contraportada, y el vinilo asomando; el clic abre Spotify
 function disco(f){
-  const vinilo=nodo("span","vinilo",foto(f.img)),b=nodo("button","disco",vinilo,nodo("span","funda",foto(f.img),foto(f.atras,"","atras")));
-  b.type="button";b.setAttribute("aria-label","Ver la contraportada de "+f.en);b.setAttribute("aria-pressed","false");
-  b.onclick=()=>b.setAttribute("aria-pressed",b.classList.toggle("vuelta"));
+  const vinilo=nodo("span","vinilo",foto(f.img)),b=nodo("a","disco",vinilo,nodo("span","funda",foto(f.img),foto(f.atras,"","atras")));
+  if(f.spotify){b.href=f.spotify;b.target="_blank";b.rel="noopener"}
+  b.title="Escuchar en Spotify";b.setAttribute("aria-label",`Escuchar ${f.en} en Spotify`);
   return b;
+}
+// Sin mouse no hay hover: este botón da vuelta la funda (el CSS lo muestra solo en pantallas táctiles)
+function voltear(f){
+  const v=nodo("button","voltear","ver atrás");v.type="button";v.setAttribute("aria-label","Ver la contraportada de "+f.en);
+  v.onclick=()=>{v.textContent=v.closest(".obra").querySelector(".disco").classList.toggle("vuelta")?"ver portada":"ver atrás"};
+  return v;
 }
 const PARTICULAS={bambu:9,luna:9,peligro:9};
 function extra([archivo,alt,tipo]){
@@ -121,7 +134,7 @@ for(const [k,items] of Object.entries(FAVS)){
   for(const f of items){
     const info=nodo("div","info",nodo("h3","",f.en));
     if(f.es)info.append(nodo("p","es",f.es));
-    info.append(nodo("p","autor",`${f.autor}, ${f.anio}`),nodo("p","",f.porque));
+    info.append(nodo("p","autor",`${f.autor}, ${f.anio}`),...(f.atras?[voltear(f)]:[]),nodo("p","",f.porque));
     const obra=nodo("article","obra"+(f.top?" top":"")+(f.atras?" con-disco":""),f.portada?portada(f):f.atras?disco(f):tapa(f.en,f.img),info);
     if(f.extra){
       const [primera,...resto]=f.extra.map(extra);

@@ -20,7 +20,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:19;ba
 @keyframes glitch{33%{transform:translate(-5px,2px) skewX(6deg)}66%{transform:translate(5px,-2px)}100%{transform:scale(1.1)}}
 
 /* marco: barra de números de línea + menú */
-#gut{position:absolute;inset:0 auto 0 0;width:var(--gut);z-index:20;padding-right:15px;overflow:hidden;text-align:right;color:var(--dim);user-select:none;white-space:pre;background:var(--gutbg) linear-gradient(90deg,transparent 35px,#2a2220 35px 36px,transparent 36px 38px,#2a2220 38px 39px,transparent 39px)}
+#gut{position:absolute;inset:0 auto 0 0;width:var(--gut);z-index:20;padding-right:15px;overflow:hidden;text-align:right;color:var(--dim);user-select:none;white-space:pre;background:var(--gutbg) linear-gradient(90deg,transparent 35px,var(--line) 35px 36px,transparent 36px 38px,var(--line) 38px 39px,transparent 39px)}
 #corner{position:fixed;left:0;top:0;width:var(--gut);height:26px;z-index:31;background:var(--navhov)}
 nav{position:fixed;left:var(--gut);right:0;top:0;z-index:30;display:flex;padding-left:30px;overflow-x:auto;white-space:nowrap;background:var(--nav);font:12px/16px var(--mono);scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
@@ -85,7 +85,7 @@ li::before{counter-increment:t;content:counter(t) ". "}
 .top h3{font:44px/calc(var(--lh)*3) var(--serif)}
 .top .info{align-self:start}
 .extra{grid-column:1/-1;display:flex;gap:14px}
-.cuadro{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:2px;background:#070606}
+.cuadro{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:2px;background:var(--bg)}
 .cuadro img{display:block;width:100%;height:100%;object-fit:cover}
 .kanji{position:absolute;inset:0;display:grid;place-items:center;font-family:"Yuji Boku","Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","MS Mincho",serif;font-weight:700;line-height:1;opacity:0;pointer-events:none}
 /* partículas: --x, --t y --d dan a cada una su lugar y su ritmo */
@@ -204,7 +204,7 @@ li::before{counter-increment:t;content:counter(t) ". "}
 .discos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:calc(var(--lh)*2);border-bottom:1px solid var(--line)}
 .con-disco.top{grid-column:auto;align-content:start;grid-template-columns:minmax(0,1fr);gap:var(--lh);padding:0;border:0}
 .con-disco h3{font-size:30px}
-.disco{width:74.4%;aspect-ratio:1;perspective:1200px}
+.disco{width:74.4%;color:inherit;aspect-ratio:1;perspective:1200px}
 .vinilo{position:absolute;inset:2%;overflow:hidden;border-radius:50%;transform:translateX(34%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .on .vinilo{animation:salir .9s .3s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes salir{from{transform:none}}
@@ -215,6 +215,9 @@ li::before{counter-increment:t;content:counter(t) ". "}
 .funda img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050708;border:1px solid var(--line);border-radius:2px;backface-visibility:hidden}
 .funda .atras{transform:rotateY(180deg)}
 .disco.vuelta .funda{transform:rotateY(180deg)}
+.voltear{display:none;margin:0 0 var(--lh);padding:0;border:0;background:none;color:var(--link);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (hover:none){.voltear{display:block}}
+.disco:focus-visible .funda{transform:rotateY(180deg)}
 @media (hover:hover){.disco:hover .funda{transform:rotateY(180deg)}.disco:hover .vinilo{transform:translateX(40%)}}
 
 /* in memoriam */

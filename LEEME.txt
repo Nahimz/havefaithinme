@@ -2,7 +2,7 @@ havefaithinme - pagina personal de Nahim
 
 Abre index.html en el navegador.
 Enlaces: edita el objeto LINKS al inicio de js/main.js.
-Favs (cine, series, musica, mangas, juegos): edita js/favs.js; portadas en images/favs/.
+Favs (musica, mangas, cine, juegos, series): edita js/favs.js; portadas en images/favs/.
 Textos: index.html. Estilos: css/style.css. Imagenes: carpeta images/.
 El sonido solo suena al hacer clic en el gato de la entrada.
 Para publicarlo gratis: sube la carpeta a GitHub Pages, Netlify o Vercel.
